@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Query Execution Order | SQLPrep</title>
+
+  <link rel="stylesheet" href="/styles/11.css" />
+</head>
+<body>
+
+<header class="navbar">
+  <a class="lo" href="/">
+    <div class="logo">SQLPrep</div>
+  </a>
+
+  <div class="hamburger" onclick="toggleMenu()">
+    <span></span>
+    <span></span>
+    <span></span>
+  </div>
+
+  <nav class="nav-links" id="navMenu">
+    <a href="/">Home</a>
+    <a href="/pages/syllabus.html">Syllabus</a>
+    <a href="/pages/about.html">About</a>
+  </nav>
+</header>
+
+<main class="content">
+
+  <!-- INTRO -->
+  <section class="section fade-in">
+    <h1>11. SQL Query Execution Order</h1>
+    <p class="intro-text">
+      SQL does NOT execute queries in the same order
+      as we write them.  
+      Understanding execution order removes 80% of SQL confusion.
+    </p>
+  </section>
+
+  <!-- EXECUTION ORDER -->
+  <section class="section slide-up">
+    <h2>Actual Execution Order</h2>
+
+    <ol class="order-list">
+      <li><strong>FROM</strong></li>
+      <li><strong>JOIN</strong></li>
+      <li><strong>WHERE</strong></li>
+      <li><strong>GROUP BY</strong></li>
+      <li><strong>HAVING</strong></li>
+      <li><strong>SELECT</strong></li>
+      <li><strong>ORDER BY</strong></li>
+      <li><strong>LIMIT</strong></li>
+    </ol>
+
+    <p class="note">
+      👉 SQL engine follows this order internally,
+      no matter how you write the query.
+    </p>
+  </section>
+
+  <!-- VISUAL THINKING -->
+  <section class="section slide-up">
+    <h2>How to Think Internally</h2>
+
+    <p>
+      Imagine SQL as a worker doing tasks one by one:
+    </p>
+
+    <ul>
+      <li>FROM → bring tables</li>
+      <li>WHERE → filter rows</li>
+      <li>GROUP BY → form groups</li>
+      <li>HAVING → filter groups</li>
+      <li>SELECT → choose columns</li>
+      <li>ORDER BY → sort results</li>
+      <li>LIMIT → cut output</li>
+    </ul>
+  </section>
+
+  <!-- WHY WHERE CANNOT USE AGGREGATE -->
+  <section class="section slide-up">
+    <h2>Why WHERE Cannot Use Aggregate Functions</h2>
+
+    <p>
+      WHERE runs before GROUP BY.
+      At that stage, aggregates like COUNT or AVG do not exist.
+    </p>
+
+    <div class="code-box">
+      <pre>SELECT department, COUNT(*)
+FROM employee
+WHERE COUNT(*) > 5   ❌
+GROUP BY department;</pre>
+    </div>
+
+    <p class="note">
+      👉 Use HAVING instead.
+    </p>
+  </section>
+
+  <!-- WHY ALIAS NOT IN WHERE -->
+  <section class="section slide-up">
+    <h2>Why Alias Cannot Be Used in WHERE</h2>
+
+    <p>
+      Alias is created during SELECT.
+      WHERE executes before SELECT.
+    </p>
+
+    <div class="code-box">
+      <pre>SELECT salary AS s
+FROM employee
+WHERE s > 50000   ❌</pre>
+    </div>
+
+    <p class="note">
+      👉 Alias can be used in ORDER BY.
+    </p>
+  </section>
+
+  <!-- EXAMPLE -->
+  <section class="section slide-up">
+    <h2>Complete Example</h2>
+
+    <div class="code-box">
+      <pre>SELECT department, AVG(salary)
+FROM employee
+WHERE salary > 30000
+GROUP BY department
+HAVING AVG(salary) > 50000
+ORDER BY AVG(salary) DESC
+LIMIT 3;</pre>
+    </div>
+
+    <p class="note">
+      👉 Read this using execution order, not writing order.
+    </p>
+  </section>
+
+  <!-- FINAL SUMMARY -->
+  <section class="section slide-up">
+    <h2>Final Lock 🔒</h2>
+
+    <p>
+      If a query behaves unexpectedly,
+      always check the execution order.
+    </p>
+
+    <p class="warning">
+      ⚠️ Most SQL mistakes come from ignoring this concept.
+    </p>
+  </section>
+
+  <!-- END -->
+  <section class="section next fade-in">
+    <p>🎉 You have completed the full SQLPrep core syllabus.</p>
+    <a href="/syllabus" class="next-btn">
+      Back to Syllabus →
+    </a>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <p>© 2026 SQLPrep. Learn SQL with clarity.</p>
+</footer>
+
+<script>
+  function toggleMenu() {
+    document.getElementById("navMenu").classList.toggle("show");
+  }
+</script>
+
+</body>
+</html>

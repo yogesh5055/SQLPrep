@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DISTINCT & ALIAS | SQLPrep</title>
+
+  <link rel="stylesheet" href="/styles/10.css" />
+</head>
+<body>
+
+<header class="navbar">
+  <a class="lo" href="/">
+    <div class="logo">SQLPrep</div>
+  </a>
+
+  <div class="hamburger" onclick="toggleMenu()">
+    <span></span>
+    <span></span>
+    <span></span>
+  </div>
+
+  <nav class="nav-links" id="navMenu">
+    <a href="/">Home</a>
+    <a href="/pages/syllabus.html">Syllabus</a>
+    <a href="/pages/about.html">About</a>
+  </nav>
+</header>
+
+<main class="content">
+
+  <!-- INTRO -->
+  <section class="section fade-in">
+    <h1>10. DISTINCT & ALIAS</h1>
+    <p class="intro-text">
+      DISTINCT removes duplicate values.
+      ALIAS is used to rename columns or tables for clarity.
+    </p>
+  </section>
+
+  <!-- DISTINCT -->
+  <section class="section slide-up">
+    <h2>DISTINCT</h2>
+    <p>
+      DISTINCT returns only unique values from a column.
+    </p>
+
+    <div class="code-box">
+      <pre>SELECT DISTINCT department
+FROM employee;</pre>
+    </div>
+
+    <p class="note">
+      👉 Duplicate department names are removed.
+    </p>
+  </section>
+
+  <!-- DISTINCT MULTI -->
+  <section class="section slide-up">
+    <h2>DISTINCT with Multiple Columns</h2>
+
+    <div class="code-box">
+      <pre>SELECT DISTINCT department, role
+FROM employee;</pre>
+    </div>
+
+    <p class="note">
+      👉 DISTINCT applies to the full column combination.
+    </p>
+  </section>
+
+  <!-- ALIAS -->
+  <section class="section slide-up">
+    <h2>Column Alias (AS)</h2>
+    <p>
+      Alias is used to rename output columns.
+    </p>
+
+    <div class="code-box">
+      <pre>SELECT name AS employee_name
+FROM employee;</pre>
+    </div>
+
+    <p class="note">
+      👉 AS improves readability.
+    </p>
+  </section>
+
+  <!-- ALIAS WITHOUT AS -->
+  <section class="section slide-up">
+    <h2>Alias Without AS</h2>
+
+    <div class="code-box">
+      <pre>SELECT name employee_name
+FROM employee;</pre>
+    </div>
+
+    <p class="note">
+      👉 AS is optional, but recommended.
+    </p>
+  </section>
+
+  <!-- TABLE ALIAS -->
+  <section class="section slide-up">
+    <h2>Table Alias</h2>
+    <p>
+      Table aliases are commonly used in JOIN queries.
+    </p>
+
+    <div class="code-box">
+      <pre>SELECT e.name, d.department_name
+FROM employee e
+JOIN department d
+ON e.dept_id = d.id;</pre>
+    </div>
+  </section>
+
+  <!-- WHEN ALIAS IS REQUIRED -->
+  <section class="section slide-up">
+    <h2>When Alias is Mandatory</h2>
+
+    <ul>
+      <li>Self joins</li>
+      <li>Multiple tables with same column names</li>
+    </ul>
+  </section>
+
+  <!-- COMMON MISTAKES -->
+  <section class="section slide-up">
+    <h2>Common Mistakes</h2>
+
+    <ul class="mistakes">
+      <li>Using DISTINCT inside WHERE ❌</li>
+      <li>Forgetting alias in JOIN queries</li>
+      <li>Confusing alias with column name in WHERE</li>
+    </ul>
+
+    <p class="warning">
+      ⚠️ Column alias cannot be used in WHERE clause.
+    </p>
+  </section>
+
+  <!-- NEXT -->
+  <section class="section next fade-in">
+    <p>✅ You can now remove duplicates and rename outputs.</p>
+    <a href="/pages/11.html" class="next-btn">
+      Next: Query Execution Order →
+    </a>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <p>© 2026 SQLPrep. Learn SQL with clarity.</p>
+</footer>
+
+<script>
+  function toggleMenu() {
+    document.getElementById("navMenu").classList.toggle("show");
+  }
+</script>
+
+</body>
+</html>

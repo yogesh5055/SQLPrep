@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Syllabus | SQLPrep</title>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="/styles/syllabus.css">
+</head>
+<body>
+
+    <!-- Top Bar -->
+    <header class="topbar">
+        <div class="brand">SQLPrep</div>
+        <div class="hamburger" onclick="toggleMenu()">
+    <span></span>
+    <span></span>
+    <span></span>
+  </div>
+       <nav class="nav" id="navMenu">
+    <a href="/">Home</a>
+    <a href="/syllabus">Syllabus</a>
+    <a href="/about">About</a>
+</nav>
+        
+    </header>
+
+    <!-- Page Header -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>SQL Learning Syllabus</h1>
+            <p>
+                A structured path to understand SQL clearly from fundamentals
+                to writing correct and confident queries.
+            </p>
+        </div>
+    </section>
+
+    <!-- Syllabus Cards -->
+    <section class="values">
+
+        <a href="/1" class="card-link">
+            <div class="value-box">
+                <h3>1. SQL Basics</h3>
+                <p>
+                    Learn what SQL is, how databases work,
+                    and how tables, rows, and columns are structured.
+                </p>
+            </div>
+        </a>
+
+        <a href="/2" class="card-link">
+            <div class="value-box">
+                <h3>2. SELECT Statement</h3>
+                <p>
+                    Retrieve data using SELECT,
+                    choose columns, constants, and control output.
+                </p>
+            </div>
+        </a>
+
+        <a href="/3" class="card-link">
+            <div class="value-box">
+                <h3>3. WHERE Clause</h3>
+                <p>
+                    Filter records using conditions,
+                    operators, ranges, patterns, and NULL checks.
+                </p>
+            </div>
+        </a>
+
+        <a href="/4" class="card-link">
+            <div class="value-box">
+                <h3>4. Sorting & Limiting</h3>
+                <p>
+                    Sort query results and limit output
+                    using ORDER BY and LIMIT.
+                </p>
+            </div>
+        </a>
+
+        <a href="/5" class="card-link">
+            <div class="value-box">
+                <h3>5. Aggregate Functions</h3>
+                <p>
+                    Summarize data using COUNT, SUM,
+                    AVG, MIN, and MAX.
+                </p>
+            </div>
+        </a>
+
+        <a href="/6" class="card-link">
+            <div class="value-box">
+                <h3>6. GROUP BY & HAVING</h3>
+                <p>
+                    Group records, apply conditions
+                    on aggregates, and avoid common mistakes.
+                </p>
+            </div>
+        </a>
+
+        <a href="/7" class="card-link">
+            <div class="value-box">
+                <h3>7. Joins</h3>
+                <p>
+                    Combine data from multiple tables
+                    using INNER, LEFT, and RIGHT joins.
+                </p>
+            </div>
+        </a>
+
+        <a href="/8" class="card-link">
+            <div class="value-box">
+                <h3>8. Subqueries</h3>
+                <p>
+                    Write nested queries and understand
+                    when to use subqueries effectively.
+                </p>
+            </div>
+        </a>
+
+        <a href="/9" class="card-link">
+            <div class="value-box">
+                <h3>9. Functions & Conditions</h3>
+                <p>
+                    Work with string, date functions,
+                    and conditional logic using CASE.
+                </p>
+            </div>
+        </a>
+
+        <a href="/10" class="card-link">
+            <div class="value-box">
+                <h3>10. Keys & Constraints</h3>
+                <p>
+                    Understand primary keys, foreign keys,
+                    uniqueness, and data integrity.
+                </p>
+            </div>
+        </a>
+
+        <a href="/11" class="card-link">
+            <div class="value-box">
+                <h3>11. Query Execution Order</h3>
+                <p>
+                    Learn how SQL executes queries
+                    and why certain mistakes happen.
+                </p>
+            </div>
+        </a>
+
+    </section>
+
+    <!-- Start Button -->
+    <section class="hero">
+        <div class="hero-content">
+            <a href="/1" class="primary-btn">
+                Start with SQL Basics
+            </a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>© 2026 SQLPrep · Structured SQL Learning</p>
+    </footer>
+
+    <script>
+  function toggleMenu() {
+    document.getElementById("navMenu").classList.toggle("show");
+  }
+</script>
+
+</body>
+</html>

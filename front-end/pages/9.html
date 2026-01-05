@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Subqueries | SQLPrep</title>
+
+  <link rel="stylesheet" href="/styles/9.css" />
+</head>
+<body>
+
+<header class="navbar">
+  <a class="lo" href="/">
+    <div class="logo">SQLPrep</div>
+  </a>
+
+  <div class="hamburger" onclick="toggleMenu()">
+    <span></span>
+    <span></span>
+    <span></span>
+  </div>
+
+  <nav class="nav-links" id="navMenu">
+    <a href="/">Home</a>
+    <a href="/pages/syllabus.html">Syllabus</a>
+    <a href="/pages/about.html">About</a>
+  </nav>
+</header>
+
+<main class="content">
+
+  <!-- INTRO -->
+  <section class="section fade-in">
+    <h1>9. Subqueries</h1>
+    <p class="intro-text">
+      A subquery is a query inside another query.
+      It helps solve problems step by step.
+    </p>
+  </section>
+
+  <!-- WHAT IS SUBQUERY -->
+  <section class="section slide-up">
+    <h2>What is a Subquery?</h2>
+    <p>
+      A subquery runs first and its result is used
+      by the outer query.
+    </p>
+
+    <p class="note">
+      👉 Think of it as:  
+      “First find something → then use it”
+    </p>
+  </section>
+
+  <!-- BASIC SUBQUERY -->
+  <section class="section slide-up">
+    <h2>Subquery in WHERE</h2>
+
+    <div class="code-box">
+      <pre>SELECT *
+FROM employee
+WHERE salary &gt; (
+  SELECT AVG(salary)
+  FROM employee
+);</pre>
+    </div>
+
+    <p class="note">
+      👉 Finds employees earning more than average salary.
+    </p>
+  </section>
+
+  <!-- IN SUBQUERY -->
+  <section class="section slide-up">
+    <h2>Subquery with IN</h2>
+
+    <div class="code-box">
+      <pre>SELECT name
+FROM employee
+WHERE dept_id IN (
+  SELECT id
+  FROM department
+  WHERE location = 'Chennai'
+);</pre>
+    </div>
+
+    <p class="note">
+      👉 IN is used when subquery returns multiple values.
+    </p>
+  </section>
+
+  <!-- COMPARISON -->
+  <section class="section slide-up">
+    <h2>Subquery with Comparison Operators</h2>
+
+    <div class="code-box">
+      <pre>SELECT *
+FROM employee
+WHERE salary = (
+  SELECT MAX(salary)
+  FROM employee
+);</pre>
+    </div>
+
+    <p class="note">
+      👉 Used when subquery returns a single value.
+    </p>
+  </section>
+
+  <!-- NESTED -->
+  <section class="section slide-up">
+    <h2>Nested Subqueries</h2>
+
+    <p>
+      Subqueries can exist inside other subqueries.
+      Usually limited to 1 level in exams.
+    </p>
+  </section>
+
+  <!-- CORRELATED -->
+  <section class="section slide-up">
+    <h2>Correlated Subquery (Concept)</h2>
+    <p>
+      A correlated subquery depends on the outer query.
+      It runs once for each row.
+    </p>
+
+    <p class="warning">
+      ⚠️ Conceptual understanding is enough.
+    </p>
+  </section>
+
+  <!-- SUBQUERY VS JOIN -->
+  <section class="section slide-up">
+    <h2>Subquery vs JOIN</h2>
+
+    <ul>
+      <li>Subquery → step-by-step logic</li>
+      <li>JOIN → faster & preferred in practice</li>
+    </ul>
+
+    <p class="note">
+      👉 Both can solve similar problems.
+    </p>
+  </section>
+
+  <!-- COMMON MISTAKES -->
+  <section class="section slide-up">
+    <h2>Common Mistakes</h2>
+
+    <ul class="mistakes">
+      <li>Using = with multi-row subqueries</li>
+      <li>Forgetting parentheses</li>
+      <li>Overthinking correlated subqueries</li>
+    </ul>
+  </section>
+
+  <!-- NEXT -->
+  <section class="section next fade-in">
+    <p>✅ You can now break problems into steps.</p>
+    <a href="/pages/10.html" class="next-btn">
+      Next: DISTINCT & ALIAS →
+    </a>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <p>© 2026 SQLPrep. Learn SQL with clarity.</p>
+</footer>
+
+<script>
+  function toggleMenu() {
+    document.getElementById("navMenu").classList.toggle("show");
+  }
+</script>
+
+</body>
+</html>

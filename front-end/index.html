@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SQLPrep</title>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="/styles/home.css">
+</head>
+<body>
+
+    <!-- Top Bar -->
+       <header class="topbar">
+        <div class="brand">SQLPrep</div>
+        <div class="hamburger" onclick="toggleMenu()">
+    <span></span>
+    <span></span>
+    <span></span>
+  </div>
+       <nav class="nav" id="navMenu">
+    <a href="/">Home</a>
+    <a href="/syllabus">Syllabus</a>
+    <a href="/about">About</a>
+</nav>
+        
+    </header>
+
+
+    <!-- Main Section -->
+    <main class="hero">
+        <div class="hero-content">
+            <h1>Build Real SQL Understanding</h1>
+            <p>
+                SQLPrep helps you learn SQL with clarity and structure.
+                Focus on fundamentals, write better queries, and practice the right way.
+            </p>
+            <a href="/pages/syllabus.html" class="primary-btn">Explore Syllabus</a>
+        </div>
+    </main>
+
+    <!-- Value Section -->
+    <section class="values">
+        <div class="value-box">
+            <h3>Concept First</h3>
+            <p>Every topic starts with “what” and “why” before syntax.</p>
+        </div>
+
+        <div class="value-box">
+            <h3>Clean Structure</h3>
+            <p>Well-organized topics without unnecessary or confusing content.</p>
+        </div>
+
+        <div class="value-box">
+            <h3>Practice Driven</h3>
+            <p>Learn by writing queries and understanding common mistakes.</p>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>© 2026 SQLPrep · Build By <a href="/about">Yogesh</a></p>
+    </footer>
+  <script>
+  function toggleMenu() {
+    document.getElementById("navMenu").classList.toggle("show");
+  }
+</script>
+
+</body>
+</html>

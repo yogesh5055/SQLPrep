@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HAVING Clause | SQLPrep</title>
+
+  <link rel="stylesheet" href="/styles/7.css" />
+</head>
+<body>
+
+<header class="navbar">
+  <a class="lo" href="/">
+    <div class="logo">SQLPrep</div>
+  </a>
+
+  <div class="hamburger" onclick="toggleMenu()">
+    <span></span>
+    <span></span>
+    <span></span>
+  </div>
+
+  <nav class="nav-links" id="navMenu">
+    <a href="/">Home</a>
+    <a href="/pages/syllabus.html">Syllabus</a>
+    <a href="/pages/about.html">About</a>
+  </nav>
+</header>
+
+<main class="content">
+
+  <!-- INTRO -->
+  <section class="section fade-in">
+    <h1>7. HAVING Clause</h1>
+    <p class="intro-text">
+      HAVING is used to filter groups.
+      WHERE filters rows, HAVING filters aggregated results.
+    </p>
+  </section>
+
+  <!-- WHY HAVING -->
+  <section class="section slide-up">
+    <h2>Why HAVING is Needed</h2>
+    <p>
+      WHERE cannot be used with aggregate functions like COUNT or SUM.
+      To filter aggregated data, we use HAVING.
+    </p>
+
+    <p class="note">
+      👉 WHERE → before grouping  
+      👉 HAVING → after grouping
+    </p>
+  </section>
+
+  <!-- BASIC HAVING -->
+  <section class="section slide-up">
+    <h2>Basic HAVING Example</h2>
+
+    <div class="code-box">
+      <pre>SELECT department, COUNT(*)
+FROM employee
+GROUP BY department
+HAVING COUNT(*) &gt; 5;</pre>
+    </div>
+
+    <p class="note">
+      👉 Returns only departments having more than 5 employees.
+    </p>
+  </section>
+
+  <!-- WHERE VS HAVING -->
+  <section class="section slide-up">
+    <h2>WHERE vs HAVING</h2>
+
+    <ul>
+      <li><strong>WHERE</strong> filters individual rows</li>
+      <li><strong>HAVING</strong> filters grouped results</li>
+    </ul>
+
+    <div class="code-box">
+      <pre>SELECT department, AVG(salary)
+FROM employee
+WHERE salary &gt; 30000
+GROUP BY department
+HAVING AVG(salary) &gt; 50000;</pre>
+    </div>
+
+    <p class="note">
+      👉 WHERE runs first, HAVING runs later.
+    </p>
+  </section>
+
+  <!-- HAVING WITHOUT GROUP BY -->
+  <section class="section slide-up">
+    <h2>HAVING without GROUP BY</h2>
+
+    <div class="code-box">
+      <pre>SELECT COUNT(*)
+FROM employee
+HAVING COUNT(*) &gt; 10;</pre>
+    </div>
+
+    <p class="note">
+      👉 Valid SQL, but rarely used.
+    </p>
+  </section>
+
+  <!-- COMMON MISTAKES -->
+  <section class="section slide-up">
+    <h2>Common HAVING Mistakes</h2>
+
+    <ul class="mistakes">
+      <li>Using WHERE with aggregate functions</li>
+      <li>Using HAVING instead of WHERE unnecessarily</li>
+      <li>Forgetting GROUP BY</li>
+    </ul>
+
+    <p class="warning">
+      ⚠️ WHERE COUNT(*) &gt; 5 ❌  
+      ✔ HAVING COUNT(*) &gt; 5
+    </p>
+  </section>
+
+  <!-- NEXT -->
+  <section class="section next fade-in">
+    <p>✅ You now understand row filtering vs group filtering.</p>
+    <a href="/pages/8.html" class="next-btn">
+      Next: JOINS →
+    </a>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <p>© 2026 SQLPrep. Learn SQL with clarity.</p>
+</footer>
+
+<script>
+  function toggleMenu() {
+    document.getElementById("navMenu").classList.toggle("show");
+  }
+</script>
+
+</body>
+</html>

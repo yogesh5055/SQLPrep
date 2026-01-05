@@ -1,0 +1,249 @@
+/* =========================
+   RESET & BASE
+========================= */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    background-color: #f8fafc;
+    color: #0f172a;
+    line-height: 1.6;
+}
+
+/* =========================
+   TOP BAR
+========================= */
+.topbar {
+    height: 64px;
+    padding: 0 48px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background-color: #ffffff;
+    border-bottom: 1px solid #e5e7eb;
+    position: relative;
+}
+
+.brand {
+    font-size: 22px;
+    font-weight: 700;
+    color: #16a34a;
+}
+
+.nav {
+    display: flex;
+    align-items: center;
+}
+
+.nav a {
+    margin-left: 24px;
+    text-decoration: none;
+    font-size: 15px;
+    color: #334155;
+}
+
+.nav a:hover {
+    color: #16a34a;
+}
+
+/* =========================
+   HAMBURGER
+========================= */
+.hamburger {
+    display: none;
+    flex-direction: column;
+    cursor: pointer;
+    gap: 5px;
+}
+
+.hamburger span {
+    width: 24px;
+    height: 3px;
+    background: #1e293b;
+    border-radius: 2px;
+}
+
+/* =========================
+   HERO SECTION
+========================= */
+.hero {
+    padding: 80px 20px;
+    background-color: #ffffff;
+    text-align: center;
+}
+
+.hero-content {
+    max-width: 720px;
+    margin: auto;
+}
+
+.hero-content h1 {
+    font-size: 42px;
+    margin-bottom: 16px;
+}
+
+.hero-content p {
+    font-size: 18px;
+    color: #475569;
+}
+
+/* =========================
+   PRIMARY BUTTON
+========================= */
+.primary-btn {
+    display: inline-block;
+    margin-top: 28px;
+    padding: 14px 36px;
+    background-color: #16a34a;
+    color: #ffffff;
+    font-size: 16px;
+    font-weight: 600;
+    text-decoration: none;
+    border-radius: 8px;
+}
+
+.primary-btn:hover {
+    background-color: #15803d;
+}
+
+/* =========================
+   SYLLABUS / VALUE CARDS
+========================= */
+.values {
+    padding: 80px 40px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 28px;
+    background-color: #f8fafc;
+    max-width: 1200px;
+    margin: auto;
+}
+
+.value-box {
+    padding: 26px;
+    background-color: #ffffff;
+    border-radius: 10px;
+    border: 1px solid #e5e7eb;
+    text-align: center;
+}
+
+.value-box h3 {
+    font-size: 18px;
+    margin-bottom: 10px;
+    color: #16a34a;
+}
+
+.value-box p {
+    font-size: 14.5px;
+    color: #475569;
+}
+
+/* =========================
+   CLICKABLE CARDS
+========================= */
+.card-link {
+    text-decoration: none;
+    color: inherit;
+}
+
+.card-link:hover .value-box {
+    border-color: #16a34a;
+    transform: translateY(-4px);
+    transition: 0.2s ease;
+}
+
+/* =========================
+   FOOTER
+========================= */
+.footer {
+    padding: 20px;
+    text-align: center;
+    background-color: #ffffff;
+    border-top: 1px solid #e5e7eb;
+    font-size: 14px;
+    color: #64748b;
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+/* Tablet */
+@media (max-width: 1024px) {
+    .topbar {
+        padding: 0 32px;
+    }
+
+    .hero-content h1 {
+        font-size: 36px;
+    }
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+
+    .hamburger {
+        display: flex;
+    }
+
+    .nav {
+        position: absolute;
+        top: 64px;
+        right: 20px;
+        background: #ffffff;
+        flex-direction: column;
+        padding: 14px 18px;
+        border-radius: 12px;
+        box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+        display: none;
+    }
+
+    .nav.show {
+        display: flex;
+    }
+
+    .nav a {
+        margin: 8px 0;
+        font-size: 14px;
+    }
+
+    .hero {
+        padding: 60px 16px;
+    }
+
+    .hero-content h1 {
+        font-size: 30px;
+    }
+
+    .hero-content p {
+        font-size: 16px;
+    }
+
+    .primary-btn {
+        padding: 12px 28px;
+        font-size: 15px;
+    }
+
+    .values {
+        padding: 60px 20px;
+    }
+}
+
+/* Small Mobile */
+@media (max-width: 480px) {
+    .brand {
+        font-size: 20px;
+    }
+
+    .hero-content h1 {
+        font-size: 26px;
+    }
+
+    .value-box {
+        padding: 22px;
+    }
+}

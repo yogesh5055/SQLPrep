@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JOINS | SQLPrep</title>
+
+  <link rel="stylesheet" href="/styles/8.css" />
+</head>
+<body>
+
+<header class="navbar">
+  <a class="lo" href="/">
+    <div class="logo">SQLPrep</div>
+  </a>
+
+  <div class="hamburger" onclick="toggleMenu()">
+    <span></span>
+    <span></span>
+    <span></span>
+  </div>
+
+  <nav class="nav-links" id="navMenu">
+    <a href="/">Home</a>
+    <a href="/pages/syllabus.html">Syllabus</a>
+    <a href="/pages/about.html">About</a>
+  </nav>
+</header>
+
+<main class="content">
+
+  <!-- INTRO -->
+  <section class="section fade-in">
+    <h1>8. JOINS</h1>
+    <p class="intro-text">
+      Joins are used to combine data from multiple tables.
+      This is how relational databases actually work.
+    </p>
+  </section>
+
+  <!-- WHY JOINS -->
+  <section class="section slide-up">
+    <h2>Why Joins are Needed</h2>
+    <p>
+      In real databases, data is split across tables to avoid duplication.
+      To get meaningful information, we join tables.
+    </p>
+
+    <p class="note">
+      👉 Example: Employee table + Department table
+    </p>
+  </section>
+
+  <!-- INNER JOIN -->
+  <section class="section slide-up">
+    <h2>INNER JOIN</h2>
+    <p>
+      INNER JOIN returns only matching rows from both tables.
+    </p>
+
+    <div class="code-box">
+      <pre>SELECT e.name, d.department_name
+FROM employee e
+INNER JOIN department d
+ON e.dept_id = d.id;</pre>
+    </div>
+
+    <p class="note">
+      👉 Only rows with matching dept_id are returned.
+    </p>
+  </section>
+
+  <!-- LEFT JOIN -->
+  <section class="section slide-up">
+    <h2>LEFT JOIN</h2>
+    <p>
+      LEFT JOIN returns all rows from the left table,
+      and matching rows from the right table.
+    </p>
+
+    <div class="code-box">
+      <pre>SELECT e.name, d.department_name
+FROM employee e
+LEFT JOIN department d
+ON e.dept_id = d.id;</pre>
+    </div>
+
+    <p class="note">
+      👉 If no match, right-side columns become NULL.
+    </p>
+  </section>
+
+  <!-- RIGHT JOIN -->
+  <section class="section slide-up">
+    <h2>RIGHT JOIN</h2>
+    <p>
+      RIGHT JOIN returns all rows from the right table,
+      and matching rows from the left table.
+    </p>
+
+    <div class="code-box">
+      <pre>SELECT e.name, d.department_name
+FROM employee e
+RIGHT JOIN department d
+ON e.dept_id = d.id;</pre>
+    </div>
+  </section>
+
+  <!-- JOIN CONDITION -->
+  <section class="section slide-up">
+    <h2>JOIN Condition (ON)</h2>
+    <p>
+      The ON condition defines how tables are related.
+    </p>
+
+    <p class="warning">
+      ⚠️ Missing or wrong ON condition leads to incorrect results.
+    </p>
+  </section>
+
+  <!-- CARTESIAN -->
+  <section class="section slide-up">
+    <h2>Cartesian Product</h2>
+    <p>
+      When a JOIN has no condition, every row from one table
+      is combined with every row from another table.
+    </p>
+
+    <div class="code-box">
+      <pre>SELECT * FROM employee, department;</pre>
+    </div>
+
+    <p class="warning">
+      ❌ Usually unintentional and dangerous.
+    </p>
+  </section>
+
+  <!-- COMMON MISTAKES -->
+  <section class="section slide-up">
+    <h2>Common Join Mistakes</h2>
+
+    <ul class="mistakes">
+      <li>Forgetting ON condition</li>
+      <li>Confusing LEFT and RIGHT JOIN</li>
+      <li>Using WHERE instead of ON for joins</li>
+    </ul>
+  </section>
+
+  <!-- NEXT -->
+  <section class="section next fade-in">
+    <p>✅ You can now combine tables confidently.</p>
+    <a href="/pages/9.html" class="next-btn">
+      Next: Subqueries →
+    </a>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <p>© 2026 SQLPrep. Learn SQL with clarity.</p>
+</footer>
+
+<script>
+  function toggleMenu() {
+    document.getElementById("navMenu").classList.toggle("show");
+  }
+</script>
+
+</body>
+</html>

@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aggregate Functions | SQLPrep</title>
+
+  <link rel="stylesheet" href="/styles/5.css" />
+</head>
+<body>
+
+<header class="navbar">
+  <a class="lo" href="/">
+    <div class="logo">SQLPrep</div>
+  </a>
+
+  <div class="hamburger" onclick="toggleMenu()">
+    <span></span>
+    <span></span>
+    <span></span>
+  </div>
+
+  <nav class="nav-links" id="navMenu">
+    <a href="/">Home</a>
+    <a href="/pages/syllabus.html">Syllabus</a>
+    <a href="/pages/about.html">About</a>
+  </nav>
+</header>
+
+<main class="content">
+
+  <!-- INTRO -->
+  <section class="section fade-in">
+    <h1>5. Aggregate Functions</h1>
+    <p class="intro-text">
+      Aggregate functions perform calculations on multiple rows
+      and return a single value.
+      They are used to summarize data.
+    </p>
+  </section>
+
+  <!-- COUNT -->
+  <section class="section slide-up">
+    <h2>COUNT()</h2>
+    <p>
+      COUNT() returns the number of rows.
+    </p>
+
+    <div class="code-box">
+      <pre>SELECT COUNT(*) FROM employee;</pre>
+    </div>
+
+    <p class="note">
+      👉 COUNT(*) counts all rows, including NULL values.
+    </p>
+  </section>
+
+  <!-- COUNT COLUMN -->
+  <section class="section slide-up">
+    <h2>COUNT(column)</h2>
+
+    <div class="code-box">
+      <pre>SELECT COUNT(salary) FROM employee;</pre>
+    </div>
+
+    <p class="warning">
+      ⚠️ COUNT(column) ignores NULL values.
+    </p>
+  </section>
+
+  <!-- SUM -->
+  <section class="section slide-up">
+    <h2>SUM()</h2>
+    <p>
+      SUM() returns the total of numeric values.
+    </p>
+
+    <div class="code-box">
+      <pre>SELECT SUM(salary) FROM employee;</pre>
+    </div>
+  </section>
+
+  <!-- AVG -->
+  <section class="section slide-up">
+    <h2>AVG()</h2>
+    <p>
+      AVG() returns the average of numeric values.
+    </p>
+
+    <div class="code-box">
+      <pre>SELECT AVG(salary) FROM employee;</pre>
+    </div>
+
+    <p class="note">
+      👉 NULL values are ignored in AVG().
+    </p>
+  </section>
+
+  <!-- MIN MAX -->
+  <section class="section slide-up">
+    <h2>MIN() and MAX()</h2>
+
+    <div class="code-box">
+      <pre>SELECT MIN(salary), MAX(salary) FROM employee;</pre>
+    </div>
+
+    <p class="note">
+      👉 MIN() finds the smallest value, MAX() finds the largest.
+    </p>
+  </section>
+
+  <!-- COMMON TRAPS -->
+  <section class="section slide-up">
+    <h2>Common Traps</h2>
+
+    <ul class="mistakes">
+      <li>Using aggregate functions in WHERE clause</li>
+      <li>Forgetting NULL behavior</li>
+      <li>Mixing columns without GROUP BY</li>
+    </ul>
+
+    <p class="warning">
+      ⚠️ Aggregate functions are used with GROUP BY (next section).
+    </p>
+  </section>
+
+  <!-- NEXT -->
+  <section class="section next fade-in">
+    <p>✅ You can now summarize data.</p>
+    <a href="/pages/6.html" class="next-btn">
+      Next: GROUP BY →
+    </a>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <p>© 2026 SQLPrep. Learn SQL with clarity.</p>
+</footer>
+
+<script>
+  function toggleMenu() {
+    document.getElementById("navMenu").classList.toggle("show");
+  }
+</script>
+
+</body>
+</html>

@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WHERE Clause | SQLPrep</title>
+
+  <link rel="stylesheet" href="/styles/3.css" />
+</head>
+<body>
+
+<!-- ================= NAVBAR ================= -->
+<header class="navbar">
+  <a class="lo" href="/">
+    <div class="logo">SQLPrep</div>
+  </a>
+
+  <div class="hamburger" onclick="toggleMenu()">
+    <span></span>
+    <span></span>
+    <span></span>
+  </div>
+
+  <nav class="nav-links" id="navMenu">
+    <a href="/">Home</a>
+    <a href="/pages/syllabus.html">Syllabus</a>
+    <a href="/pages/about.html">About</a>
+  </nav>
+</header>
+
+<!-- ================= CONTENT ================= -->
+<main class="content">
+
+  <!-- INTRO -->
+  <section class="section intro fade-in">
+    <h1>3. WHERE Clause</h1>
+    <p class="intro-text">
+      The WHERE clause is used to filter rows.
+      Without WHERE, SQL returns all data.
+      With WHERE, SQL returns only what you want.
+    </p>
+  </section>
+
+  <!-- BASIC WHERE -->
+  <section class="section slide-up">
+    <h2>Basic WHERE Clause</h2>
+    <p>
+      WHERE is used with SELECT to apply conditions on rows.
+    </p>
+
+    <div class="code-box">
+      <pre>SELECT * FROM employee
+WHERE department = 'IT';</pre>
+    </div>
+
+    <p class="note">
+      👉 This query returns only employees who belong to the IT department.
+    </p>
+  </section>
+
+  <!-- COMPARISON OPERATORS -->
+  <section class="section slide-up">
+    <h2>Comparison Operators</h2>
+
+    <ul>
+      <li><strong>=</strong> equal to</li>
+      <li><strong>&gt;</strong> greater than</li>
+      <li><strong>&lt;</strong> less than</li>
+      <li><strong>&gt;=</strong> greater than or equal to</li>
+      <li><strong>&lt;=</strong> less than or equal to</li>
+      <li><strong>!=</strong> not equal to</li>
+    </ul>
+
+    <div class="code-box">
+      <pre>SELECT * FROM employee
+WHERE salary &gt; 50000;</pre>
+    </div>
+  </section>
+
+  <!-- LOGICAL OPERATORS -->
+  <section class="section slide-up">
+    <h2>Logical Operators (AND, OR, NOT)</h2>
+
+    <p><strong>AND</strong> → all conditions must be true</p>
+    <div class="code-box">
+      <pre>SELECT * FROM employee
+WHERE department = 'IT' AND salary &gt; 50000;</pre>
+    </div>
+
+    <p><strong>OR</strong> → any one condition must be true</p>
+    <div class="code-box">
+      <pre>SELECT * FROM employee
+WHERE department = 'IT' OR department = 'HR';</pre>
+    </div>
+
+    <p><strong>NOT</strong> → excludes a condition</p>
+    <div class="code-box">
+      <pre>SELECT * FROM employee
+WHERE NOT department = 'HR';</pre>
+    </div>
+  </section>
+
+  <!-- BETWEEN -->
+  <section class="section slide-up">
+    <h2>BETWEEN</h2>
+    <p>
+      BETWEEN is used to filter values within a range.
+    </p>
+
+    <div class="code-box">
+      <pre>SELECT * FROM employee
+WHERE salary BETWEEN 40000 AND 70000;</pre>
+    </div>
+
+    <p class="note">
+      👉 BETWEEN includes both boundary values.
+    </p>
+  </section>
+
+  <!-- IN -->
+  <section class="section slide-up">
+    <h2>IN / NOT IN</h2>
+    <p>
+      IN is used when you want to match multiple values.
+    </p>
+
+    <div class="code-box">
+      <pre>SELECT * FROM employee
+WHERE department IN ('IT', 'HR');</pre>
+    </div>
+
+    <p class="note">
+      👉 NOT IN excludes the given values.
+    </p>
+  </section>
+
+  <!-- LIKE -->
+  <section class="section slide-up">
+    <h2>LIKE Operator</h2>
+    <p>
+      LIKE is used for pattern matching.
+    </p>
+
+    <ul>
+      <li><strong>%</strong> → any number of characters</li>
+      <li><strong>_</strong> → exactly one character</li>
+    </ul>
+
+    <div class="code-box">
+      <pre>SELECT * FROM employee
+WHERE name LIKE 'A%';</pre>
+    </div>
+  </section>
+
+  <!-- NULL -->
+  <section class="section slide-up">
+    <h2>IS NULL / IS NOT NULL</h2>
+    <p>
+      NULL means missing or unknown data.
+      You cannot compare NULL using =.
+    </p>
+
+    <div class="code-box">
+      <pre>SELECT * FROM employee
+WHERE manager_id IS NULL;</pre>
+    </div>
+
+    <p class="warning">
+      ⚠️ Using <strong>= NULL</strong> will always fail.
+    </p>
+  </section>
+
+  <!-- COMMON MISTAKES -->
+  <section class="section slide-up">
+    <h2>Common WHERE Clause Mistakes</h2>
+
+    <ul class="mistakes">
+      <li>Using = NULL instead of IS NULL</li>
+      <li>Forgetting quotes for string values</li>
+      <li>Confusing AND with OR</li>
+    </ul>
+  </section>
+
+  <!-- NEXT -->
+  <section class="section next fade-in">
+    <p>✅ You can now filter data precisely.</p>
+    <a href="/pages/4.html" class="next-btn">
+      Next: ORDER BY & LIMIT →
+    </a>
+  </section>
+
+</main>
+
+<!-- ================= FOOTER ================= -->
+<footer class="footer">
+  <p>© 2026 SQLPrep. Learn SQL with clarity.</p>
+</footer>
+
+<script>
+  function toggleMenu() {
+    document.getElementById("navMenu").classList.toggle("show");
+  }
+</script>
+
+</body>
+</html>

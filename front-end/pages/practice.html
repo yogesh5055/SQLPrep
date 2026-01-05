@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Practice | SQLPrep</title>
+
+    <!-- Base Theme -->
+    <link rel="stylesheet" href="/styles/home.css">
+    <!-- Practice Styles -->
+    <link rel="stylesheet" href="/styles/practice.css">
+</head>
+<body>
+
+<!-- Top Bar -->
+<header class="topbar">
+    <div class="brand">SQLPrep</div>
+    <nav class="nav">
+        <a href="/">Home</a>
+        <a href="/pages/syllabus.html">Syllabus</a>
+        <a href="/pages/practice.html">Practice</a>
+    </nav>
+</header>
+
+<!-- Header -->
+<section class="hero">
+    <div class="hero-content">
+        <h1>Practice SQL</h1>
+        <p>
+            Learn SQL by thinking, predicting output,
+            fixing mistakes, and understanding execution flow.
+        </p>
+    </div>
+</section>
+
+<!-- PRACTICE CONTENT -->
+<section class="practice-container">
+
+    <!-- Think Before Query -->
+    <div class="practice-card">
+        <h2>Think Before You Query</h2>
+        <p class="hint">
+            Before writing SQL, answer these:
+        </p>
+        <ul>
+            <li>Which table is involved?</li>
+            <li>Which rows are needed?</li>
+            <li>What should the output look like?</li>
+        </ul>
+
+        <pre>
+SELECT dept, COUNT(*)
+FROM employee
+GROUP BY dept;
+        </pre>
+    </div>
+
+    <!-- Static Output -->
+    <div class="practice-card">
+        <h2>Understand the Output</h2>
+
+        <p class="label">Input Table: employee</p>
+        <table>
+            <tr>
+                <th>id</th><th>name</th><th>dept</th><th>salary</th>
+            </tr>
+            <tr><td>1</td><td>A</td><td>IT</td><td>50000</td></tr>
+            <tr><td>2</td><td>B</td><td>HR</td><td>40000</td></tr>
+            <tr><td>3</td><td>C</td><td>IT</td><td>60000</td></tr>
+        </table>
+
+        <pre>
+SELECT dept, COUNT(*)
+FROM employee
+GROUP BY dept;
+        </pre>
+
+        <p class="label">Output</p>
+        <table>
+            <tr><th>dept</th><th>count</th></tr>
+            <tr><td>IT</td><td>2</td></tr>
+            <tr><td>HR</td><td>1</td></tr>
+        </table>
+    </div>
+
+    <!-- Wrong Query -->
+    <div class="practice-card">
+        <h2>Find the Mistake</h2>
+
+        <pre>
+SELECT name, COUNT(*)
+FROM employee;
+        </pre>
+
+        <div class="option">❌ Missing GROUP BY</div>
+        <div class="option">❌ COUNT not allowed</div>
+        <div class="option">❌ Syntax error</div>
+
+        <p class="answer">Correct: Missing GROUP BY clause</p>
+    </div>
+
+    <!-- One Line Fix -->
+    <div class="practice-card">
+        <h2>Fix in One Line</h2>
+
+        <pre>
+SELECT * FROM employee
+WHERE salary = NULL;
+        </pre>
+
+        <p class="answer">
+            ✔ Correct:
+        </p>
+
+        <pre>
+WHERE salary IS NULL;
+        </pre>
+    </div>
+
+    <!-- Choose Output -->
+    <div class="practice-card">
+        <h2>Choose the Correct Output</h2>
+
+        <pre>
+SELECT COUNT(*)
+FROM employee
+WHERE dept = 'IT';
+        </pre>
+
+        <div class="option">A) 1</div>
+        <div class="option correct">B) 2</div>
+        <div class="option">C) 3</div>
+    </div>
+
+    <!-- Execution Order -->
+    <div class="practice-card">
+        <h2>Query Execution Order</h2>
+
+        <pre>
+FROM → WHERE → GROUP BY → HAVING → SELECT → ORDER BY
+        </pre>
+
+        <p class="hint">
+            Understanding this prevents most SQL mistakes.
+        </p>
+    </div>
+
+</section>
+
+<!-- Footer -->
+<footer class="footer">
+    <p>© 2026 SQLPrep · Practice SQL with clarity</p>
+</footer>
+
+</body>
+</html>

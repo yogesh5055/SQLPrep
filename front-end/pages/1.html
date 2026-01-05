@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SQL Basics | SQLPrep</title>
+
+  <!-- SQLPrep Theme -->
+  <link rel="stylesheet" href="/styles/1.css" />
+</head>
+<body>
+
+<!-- ================= NAVBAR ================= -->
+<header class="navbar">
+  <a class="lo" href="/">
+    <div class="logo">SQLPrep</div>
+  </a>
+
+  <div class="hamburger" onclick="toggleMenu()">
+    <span></span>
+    <span></span>
+    <span></span>
+  </div>
+
+  <nav class="nav-links" id="navMenu">
+    <a href="/">Home</a>
+    <a href="/pages/syllabus.html">Syllabus</a>
+    <a href="/pages/about.html">About</a>
+  </nav>
+</header>
+
+<!-- ================= CONTENT ================= -->
+<main class="content">
+
+  <!-- INTRO -->
+  <section class="section intro">
+    <h1>1. SQL Basics</h1>
+    <p class="intro-text">
+      Before writing queries, you must understand what SQL actually is,
+      how databases store data, and how information is organized.
+      This section builds the foundation for everything that comes next.
+    </p>
+  </section>
+
+  <!-- WHAT IS SQL -->
+  <section class="section">
+    <h2>What is SQL?</h2>
+    <p>
+      SQL stands for <strong>Structured Query Language</strong>.
+      It is a language used to communicate with databases.
+    </p>
+    <p>
+      With SQL, you can:
+    </p>
+    <ul>
+      <li>Retrieve data from a database</li>
+      <li>Insert new data</li>
+      <li>Update existing data</li>
+      <li>Delete unwanted data</li>
+    </ul>
+    <p class="note">
+      👉 SQL is not a programming language like Python or Java.
+      It is a <strong>query language</strong> designed specifically for data.
+    </p>
+  </section>
+
+  <!-- DATABASE -->
+  <section class="section">
+    <h2>What is a Database?</h2>
+    <p>
+      A database is an organized collection of data stored electronically.
+      It allows data to be stored, searched, and managed efficiently.
+    </p>
+    <p>
+      Example:
+    </p>
+    <div class="example">
+      A college database may store:
+      <ul>
+        <li>Student details</li>
+        <li>Course information</li>
+        <li>Marks and attendance</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- TABLE -->
+  <section class="section">
+    <h2>What is a Table?</h2>
+    <p>
+      A table stores data in a structured format using rows and columns.
+      Each table represents one type of data.
+    </p>
+
+    <div class="table-box">
+      <table>
+        <tr>
+          <th>ID</th>
+          <th>Name</th>
+          <th>Department</th>
+        </tr>
+        <tr>
+          <td>1</td>
+          <td>Alice</td>
+          <td>IT</td>
+        </tr>
+        <tr>
+          <td>2</td>
+          <td>Bob</td>
+          <td>HR</td>
+        </tr>
+      </table>
+    </div>
+  </section>
+
+  <!-- ROW & COLUMN -->
+  <section class="section">
+    <h2>Row and Column</h2>
+    <p>
+      <strong>Row (Record):</strong> One complete entry in a table.<br />
+      <strong>Column (Field):</strong> One category of data.
+    </p>
+
+    <p class="note">
+      👉 Each row represents one real-world object (like one student).
+    </p>
+  </section>
+
+  <!-- DBMS vs RDBMS -->
+  <section class="section">
+    <h2>DBMS vs RDBMS</h2>
+
+    <div class="table-box">
+      <table>
+        <tr>
+          <th>DBMS</th>
+          <th>RDBMS</th>
+        </tr>
+        <tr>
+          <td>Stores data as files</td>
+          <td>Stores data as tables</td>
+        </tr>
+        <tr>
+          <td>No relationships</td>
+          <td>Supports relationships</td>
+        </tr>
+        <tr>
+          <td>Less secure</td>
+          <td>More secure</td>
+        </tr>
+      </table>
+    </div>
+
+    <p class="note">
+      👉 SQL is mainly used with <strong>RDBMS</strong>.
+    </p>
+  </section>
+
+  <!-- SQL vs MYSQL -->
+  <section class="section">
+    <h2>SQL vs MySQL vs Oracle</h2>
+    <ul>
+      <li><strong>SQL</strong> → Language</li>
+      <li><strong>MySQL</strong> → Database software</li>
+      <li><strong>Oracle</strong> → Database software</li>
+    </ul>
+
+    <p class="note">
+      👉 SQL is used inside MySQL, Oracle, PostgreSQL, etc.
+    </p>
+  </section>
+
+  <!-- NEXT -->
+  <section class="section next">
+    <p>✅ You now understand the foundation.</p>
+    <a href="/pages/2.html" class="next-btn">Next: SELECT Statement →</a>
+  </section>
+
+</main>
+
+<!-- ================= FOOTER ================= -->
+<footer class="footer">
+  <p>© 2026 SQLPrep. Learn SQL with clarity.</p>
+</footer>
+
+<script>
+  function toggleMenu() {
+    document.getElementById("navMenu").classList.toggle("show");
+  }
+</script>
+
+</body>
+</html>

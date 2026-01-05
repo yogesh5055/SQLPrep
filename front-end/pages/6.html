@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GROUP BY | SQLPrep</title>
+
+  <link rel="stylesheet" href="/styles/6.css" />
+</head>
+<body>
+
+<header class="navbar">
+  <a class="lo" href="/">
+    <div class="logo">SQLPrep</div>
+  </a>
+
+  <div class="hamburger" onclick="toggleMenu()">
+    <span></span>
+    <span></span>
+    <span></span>
+  </div>
+
+  <nav class="nav-links" id="navMenu">
+    <a href="/">Home</a>
+    <a href="/pages/syllabus.html">Syllabus</a>
+    <a href="/pages/about.html">About</a>
+  </nav>
+</header>
+
+<main class="content">
+
+  <!-- INTRO -->
+  <section class="section fade-in">
+    <h1>6. GROUP BY</h1>
+    <p class="intro-text">
+      GROUP BY is used when you want to apply aggregate functions
+      on groups of rows instead of the entire table.
+    </p>
+  </section>
+
+  <!-- WHY GROUP BY -->
+  <section class="section slide-up">
+    <h2>Why GROUP BY is Needed</h2>
+    <p>
+      Aggregate functions like COUNT, SUM, and AVG return a single value.
+      But what if you want results per category?
+    </p>
+
+    <p>
+      Example question:
+      <strong>How many employees are there in each department?</strong>
+    </p>
+
+    <p class="note">
+      👉 GROUP BY divides rows into groups, then applies aggregate functions
+      on each group separately.
+    </p>
+  </section>
+
+  <!-- BASIC GROUP BY -->
+  <section class="section slide-up">
+    <h2>Basic GROUP BY</h2>
+
+    <div class="code-box">
+      <pre>SELECT department, COUNT(*)
+FROM employee
+GROUP BY department;</pre>
+    </div>
+
+    <p class="note">
+      👉 This gives one row per department.
+    </p>
+  </section>
+
+  <!-- RULE -->
+  <section class="section slide-up">
+    <h2>Golden Rule of GROUP BY</h2>
+
+    <p>
+      Every column in SELECT must either:
+    </p>
+
+    <ul>
+      <li>be inside an aggregate function, OR</li>
+      <li>appear in the GROUP BY clause</li>
+    </ul>
+
+    <p class="warning">
+      ⚠️ Violating this rule causes SQL errors (very common).
+    </p>
+  </section>
+
+  <!-- MULTIPLE COLUMNS -->
+  <section class="section slide-up">
+    <h2>GROUP BY Multiple Columns</h2>
+
+    <div class="code-box">
+      <pre>SELECT department, role, COUNT(*)
+FROM employee
+GROUP BY department, role;</pre>
+    </div>
+
+    <p class="note">
+      👉 Grouping happens based on unique combinations.
+    </p>
+  </section>
+
+  <!-- WRONG QUERY -->
+  <section class="section slide-up">
+    <h2>Common Error Example</h2>
+
+    <div class="code-box">
+      <pre>SELECT department, salary, COUNT(*)
+FROM employee
+GROUP BY department;</pre>
+    </div>
+
+    <p class="warning">
+      ❌ salary is neither aggregated nor grouped.
+    </p>
+  </section>
+
+  <!-- COMMON MISTAKES -->
+  <section class="section slide-up">
+    <h2>Common GROUP BY Mistakes</h2>
+
+    <ul class="mistakes">
+      <li>Forgetting GROUP BY when using aggregates</li>
+      <li>Selecting extra columns</li>
+      <li>Confusing WHERE and HAVING</li>
+    </ul>
+  </section>
+
+  <!-- NEXT -->
+  <section class="section next fade-in">
+    <p>✅ You can now summarize data by groups.</p>
+    <a href="/pages/7.html" class="next-btn">
+      Next: HAVING →
+    </a>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <p>© 2026 SQLPrep. Learn SQL with clarity.</p>
+</footer>
+
+<script>
+  function toggleMenu() {
+    document.getElementById("navMenu").classList.toggle("show");
+  }
+</script>
+
+</body>
+</html>

@@ -1,0 +1,194 @@
+/* Base Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Body */
+body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    background-color: #f8fafc;
+    color: #0f172a;
+}
+
+/* Top Bar */
+.topbar {
+    height: 64px;
+    padding: 0 48px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background-color: #ffffff;
+    border-bottom: 1px solid #e5e7eb;
+    position: relative; /* REQUIRED for mobile menu */
+}
+
+.brand {
+    font-size: 22px;
+    font-weight: 700;
+    color: #16a34a;
+}
+
+/* NAV */
+.nav {
+    display: flex;
+    align-items: center;
+}
+
+.nav a {
+    margin-left: 24px;
+    text-decoration: none;
+    font-size: 15px;
+    color: #334155;
+}
+
+.nav a:hover {
+    color: #16a34a;
+}
+
+/* HAMBURGER (ADDED) */
+.hamburger {
+    display: none;
+    flex-direction: column;
+    cursor: pointer;
+    gap: 5px;
+}
+
+.hamburger span {
+    width: 24px;
+    height: 3px;
+    background: #1e293b;
+    border-radius: 2px;
+}
+
+/* Hero Section */
+.hero {
+    min-height: calc(100vh - 64px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #ffffff;
+}
+
+.hero-content {
+    max-width: 720px;
+    text-align: center;
+    padding: 0 20px;
+}
+
+.hero-content h1 {
+    font-size: 44px;
+    font-weight: 700;
+    margin-bottom: 18px;
+}
+
+.hero-content p {
+    font-size: 18px;
+    color: #475569;
+    margin-bottom: 32px;
+    line-height: 1.7;
+}
+
+/* Button */
+.primary-btn {
+    display: inline-block;
+    padding: 14px 36px;
+    background-color: #16a34a;
+    color: #ffffff;
+    font-size: 16px;
+    font-weight: 600;
+    text-decoration: none;
+    border-radius: 8px;
+}
+
+.primary-btn:hover {
+    background-color: #15803d;
+}
+
+/* Values Section */
+.values {
+    padding: 80px 40px;
+    display: flex;
+    justify-content: center;
+    gap: 28px;
+    background-color: #f8fafc;
+}
+
+.value-box {
+    width: 260px;
+    padding: 26px;
+    background-color: #ffffff;
+    border-radius: 10px;
+    border: 1px solid #e5e7eb;
+    text-align: center;
+}
+
+.value-box h3 {
+    font-size: 18px;
+    margin-bottom: 10px;
+    color: #16a34a;
+}
+
+.value-box p {
+    font-size: 14.5px;
+    color: #475569;
+    line-height: 1.6;
+}
+
+/* Footer */
+.footer {
+    padding: 20px;
+    text-align: center;
+    background-color: #ffffff;
+    border-top: 1px solid #e5e7eb;
+    font-size: 14px;
+    color: #64748b;
+}
+
+/* =========================
+   RESPONSIVE (ONLY TOGGLE FIX)
+========================= */
+@media (max-width: 768px) {
+
+    /* Show hamburger */
+    .hamburger {
+        display: flex;
+    }
+
+    /* Hide nav by default */
+    .nav {
+        position: absolute;
+        top: 64px;
+        right: 20px;
+        background: #ffffff;
+        flex-direction: column;
+        padding: 14px 18px;
+        border-radius: 12px;
+        box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+        display: none;
+    }
+
+    /* Show nav when toggled */
+    .nav.show {
+        display: flex;
+    }
+
+    .nav a {
+        margin: 8px 0;
+        font-size: 14px;
+    }
+
+    .values {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .topbar {
+        padding: 0 24px;
+    }
+
+    .hero-content h1 {
+        font-size: 34px;
+    }
+}

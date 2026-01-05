@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About | SQLPrep</title>
+
+  <link rel="stylesheet" href="/styles/about.css">
+</head>
+<body>
+
+<header class="navbar">
+  <a class="lo" href="/">
+    <div class="logo">SQLPrep</div>
+  </a>
+
+  <div class="hamburger" onclick="toggleMenu()">
+    <span></span>
+    <span></span>
+    <span></span>
+  </div>
+
+  <nav class="nav-links" id="navMenu">
+    <a href="/">Home</a>
+    <a href="/pages/syllabus.html">Syllabus</a>
+    <a href="/pages/about.html">About</a>
+  </nav>
+</header>
+
+<section class="about">
+  <div class="about-container">
+
+    <!-- IMAGE (LEFT) -->
+    <div class="about-image">
+      <img src="/images/Profile.jpg" alt="Founder Photo">
+    </div>
+
+    <!-- CONTENT (RIGHT) -->
+    <div class="about-content">
+      <h1>Why I Built SQLPrep</h1>
+
+      <p>
+        I built SQLPrep because I struggled to truly understand SQL.
+        I could write queries, but I didn’t understand why they worked
+        or why they failed.
+      </p>
+
+      <p>
+        Most resources jump straight into syntax.
+        SQLPrep is different — it focuses on thinking,
+        understanding tables, predicting outputs,
+        and learning how SQL actually works.
+      </p>
+
+      <p>
+        SQLPrep is for learners who want clarity instead of confusion,
+        structure instead of chaos, and confidence instead of guessing.
+      </p>
+
+      <div class="social-links">
+        <a href="mailto:yogeshwaran5055@gmail.com">Email</a>
+        <a href="https://www.linkedin.com/in/yogesh5055" target="_blank">LinkedIn</a>
+        <a href="https://github.com/yogesh5055" target="_blank">GitHub</a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<footer class="footer">
+  <p>© 2026 SQLPrep. All rights reserved.</p>
+</footer>
+
+<script>
+  function toggleMenu() {
+    document.getElementById("navMenu").classList.toggle("show");
+  }
+</script>
+
+</body>
+</html>
